@@ -8,20 +8,74 @@
   "description": "按构建配置切换 compile_commands.json，各配置的 clangd 索引独立保存。配置管理入口：状态栏图标、标签栏按钮或命令面板中的“clangd 构建配置”。",
   "version": "0.1.0",
   "winc": ">=0.4.1-nightly.4",
-  "categories": ["languages"],
-  "platforms": ["macos", "linux", "windows"],
+  "categories": [
+    "languages"
+  ],
+  "platforms": [
+    "macos",
+    "linux",
+    "windows"
+  ],
   "permissions": [
-    { "kind": "process", "command": "${plugin:dir}/.winc-bin/clangd-profiles" },
-    { "kind": "process", "command": "${plugin:dir}/.winc-bin/clangd-profiles.exe" },
-    { "kind": "process", "command": "sh" }
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/.winc-bin/clangd-profiles"
+    },
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/.winc-bin/clangd-profiles.exe"
+    },
+    {
+      "kind": "process",
+      "command": "sh"
+    }
   ],
   "main": {
     "command": {
       "default": "${plugin:dir}/.winc-bin/clangd-profiles",
       "windows": "${plugin:dir}/.winc-bin/clangd-profiles.exe"
     },
-    "platforms": ["macos", "linux", "windows"],
-    "documents": ["c", "cpp"]
+    "platforms": [
+      "macos",
+      "linux",
+      "windows"
+    ],
+    "documents": [
+      "c",
+      "cpp"
+    ],
+    "binaries": {
+      "macos-arm64": {
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-macos-arm64.zip",
+        "sha256": "bc28ffd1c42c3a8b649d7dfb812881607d28a4e889c4b2e2d1c1b4417e3a5823",
+        "size": 263047
+      },
+      "macos-x64": {
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-macos-x64.zip",
+        "sha256": "f1603fe718104c79f60ee58d8ce15666c2b1085e8b5e71eeab7f1362fe0a9d6e",
+        "size": 283527
+      },
+      "linux-arm64": {
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-linux-arm64.zip",
+        "sha256": "58329f25fadc8f9ecf032acd1830df4b942b98bcd3347138e6be321e729449c8",
+        "size": 321324
+      },
+      "linux-x64": {
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-linux-x64.zip",
+        "sha256": "e99b2989b840013172881da25073d2b104a55db6488b8a10cc505d21f7cea863",
+        "size": 343117
+      },
+      "windows-arm64": {
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-windows-arm64.zip",
+        "sha256": "f51c75e18e3bf469a26dd745f35ccee3d98f68b998bdf58e3325eabe7ec7fa81",
+        "size": 239426
+      },
+      "windows-x64": {
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-windows-x64.zip",
+        "sha256": "8861fb9ce6cb5150a912e5d52bc989bc622ad0eb990e28adb01b99968e25c936",
+        "size": 256261
+      }
+    }
   },
   "contributes": {
     "settings": [
@@ -33,14 +87,24 @@
         "default": "-fno-tree-loop-distribute-patterns -fconserve-stack --specs=* -fno-tree-slp-vectorize -fno-tree-vectorize"
       }
     ],
-    "pages": [{ "id": "profiles", "title": "clangd 构建配置" }],
+    "pages": [
+      {
+        "id": "profiles",
+        "title": "clangd 构建配置"
+      }
+    ],
     "buttons": [
       {
         "command": "page:sdking.clangd-profiles.profiles",
         "where": "statusBar",
         "title": "clangd 构建配置",
         "icon": "winc:layers",
-        "when": { "languages": ["c", "cpp"] }
+        "when": {
+          "languages": [
+            "c",
+            "cpp"
+          ]
+        }
       },
       {
         "command": "page:sdking.clangd-profiles.profiles",
