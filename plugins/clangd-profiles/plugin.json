@@ -1,0 +1,53 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "license": "MIT",
+  "id": "sdking.clangd-profiles",
+  "name": "Clangd Profiles",
+  "description": "按构建配置切换 compile_commands.json，各配置的 clangd 索引独立保存。配置管理入口：状态栏图标、标签栏按钮或命令面板中的“clangd 构建配置”。",
+  "version": "0.1.0",
+  "winc": ">=0.4.1-nightly.4",
+  "categories": ["languages"],
+  "platforms": ["macos", "linux", "windows"],
+  "permissions": [
+    { "kind": "process", "command": "${plugin:dir}/.winc-bin/clangd-profiles" },
+    { "kind": "process", "command": "${plugin:dir}/.winc-bin/clangd-profiles.exe" },
+    { "kind": "process", "command": "sh" }
+  ],
+  "main": {
+    "command": {
+      "default": "${plugin:dir}/.winc-bin/clangd-profiles",
+      "windows": "${plugin:dir}/.winc-bin/clangd-profiles.exe"
+    },
+    "platforms": ["macos", "linux", "windows"],
+    "documents": ["c", "cpp"]
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "removeFlags",
+        "title": "clangd 忽略的编译参数",
+        "description": "clangd 不支持的 GCC 参数，以空格分隔，末尾可使用 *。切换配置时写入 .clangd 的 CompileFlags.Remove。",
+        "type": "string",
+        "default": "-fno-tree-loop-distribute-patterns -fconserve-stack --specs=* -fno-tree-slp-vectorize -fno-tree-vectorize"
+      }
+    ],
+    "pages": [{ "id": "profiles", "title": "clangd 构建配置" }],
+    "buttons": [
+      {
+        "command": "page:sdking.clangd-profiles.profiles",
+        "where": "statusBar",
+        "title": "clangd 构建配置",
+        "icon": "winc:layers",
+        "when": { "languages": ["c", "cpp"] }
+      },
+      {
+        "command": "page:sdking.clangd-profiles.profiles",
+        "where": "tabBar",
+        "title": "clangd 构建配置",
+        "icon": "winc:layers"
+      }
+    ]
+  }
+}

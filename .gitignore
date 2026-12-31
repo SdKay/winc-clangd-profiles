@@ -1,0 +1,3 @@
+target/
+.winc-bin/
+__pycache__/

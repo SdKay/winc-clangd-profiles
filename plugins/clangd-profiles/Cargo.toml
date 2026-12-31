@@ -1,0 +1,12 @@
+[package]
+name = "clangd-profiles"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["sdking.xing <sdkxyx@gmail.com>"]
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+winc-plugin = { git = "https://github.com/DEEIX-AI/winc-plugins", rev = "ccf94517d3a71605fc6d2d281bbf86acb5d3907b" }
