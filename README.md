@@ -18,7 +18,7 @@
 https://github.com/SdKay/winc-clangd-profiles
 ```
 
-要求 Winc 0.4.1-nightly.4 及以上版本并启用官方 C & C++ 插件；项目所在主机为 Linux、macOS 或 WSL，已安装 clangd。
+要求 Winc 0.4.0 及以上版本并启用官方 C & C++ 插件；项目所在主机为 Linux、macOS 或 WSL，已安装 clangd；不支持 Windows 本地目录。
 
 ## 使用
 

@@ -31,6 +31,9 @@ const SAVE: &str = include_str!("scripts/save.sh");
 const READ: &str = include_str!("scripts/read.sh");
 const EXISTS: &str = include_str!("scripts/exists.sh");
 
+const UNSUPPORTED: &str =
+    "Clangd Profiles 需要项目所在主机提供 sh，不支持 Windows 本地目录。请通过 WSL 或 SSH 打开项目。";
+
 const RUN_TIMEOUT: Duration = Duration::from_secs(40);
 /// How long the pick list may stay open.
 const PICK_TIMEOUT: Duration = Duration::from_secs(3600);
@@ -44,6 +47,8 @@ struct State {
     open: bool,
     inputs: HashMap<String, String>,
     found: Vec<String>,
+    /// Whether the user was told that the folder is not supported.
+    warned: bool,
 }
 
 #[derive(Default)]
@@ -79,6 +84,11 @@ fn yaml_list(flags: &[String]) -> String {
     format!("[{}]", quoted.join(", "))
 }
 
+/// A folder of the Windows machine itself has no `sh`. WSL and SSH folders name a remote.
+fn unsupported(windows: bool, workspace: &Value) -> bool {
+    windows && !workspace.is_null() && workspace["remote"].is_null()
+}
+
 fn definition(profile: &Option<Profile>) -> Option<(&str, &str)> {
     profile.as_ref().map(|p| (p.cache.as_str(), p.compile_commands.as_str()))
 }
@@ -109,6 +119,9 @@ impl App {
         if workspace.is_null() {
             return Err("请先打开一个目录".to_owned());
         }
+        if unsupported(cfg!(windows), &workspace) {
+            return Err(UNSUPPORTED.to_owned());
+        }
         // With stdin used for data the script has to travel as an argument.
         let mut argv = match stdin {
             None => vec!["sh", "-s", "--"],
@@ -116,7 +129,9 @@ impl App {
         };
         argv.extend_from_slice(args);
         let params = json!({"argv": argv, "cwd": workspace, "stdin": stdin.unwrap_or(script), "timeout": 30});
-        let reply = self.request("winc/run", params, RUN_TIMEOUT)?;
+        let reply = self
+            .request("winc/run", params, RUN_TIMEOUT)
+            .map_err(|error| format!("无法在项目所在主机执行 sh（{error}）"))?;
         if reply["timedOut"] == true || reply["code"] != 0 {
             let stderr = reply["stderr"].as_str().unwrap_or_default().trim();
             return Err(if stderr.is_empty() { "命令执行失败" } else { stderr }.to_owned());
@@ -350,7 +365,7 @@ impl App {
 
     fn open_page(&self) {
         if self.request("winc/showPage", json!({"page": PAGE}), RUN_TIMEOUT).is_err() {
-            self.notify("请点击标签栏的“clangd 构建配置”按钮打开配置页", true);
+            self.notify("请点击状态栏图标或标签栏的“clangd 构建配置”按钮打开配置页", false);
         }
     }
 
@@ -379,9 +394,33 @@ impl App {
         }
     }
 
+    fn unsupported(&self) -> bool {
+        unsupported(cfg!(windows), &self.state().workspace)
+    }
+
+    /// Draws the profile page, or says why there is none.
+    fn show_page(&self) -> Done {
+        if !self.unsupported() {
+            return self.render(&self.load()?);
+        }
+        let nodes = [
+            json!({"type": "heading", "text": "clangd 构建配置"}),
+            json!({"type": "text", "text": UNSUPPORTED}),
+        ];
+        self.host.notify("winc/render", json!({"page": PAGE, "nodes": nodes}));
+        Ok(())
+    }
+
     fn refresh(&self) -> Done {
-        if self.state().workspace.is_null() {
+        let unsupported = self.unsupported();
+        if unsupported || self.state().workspace.is_null() {
             self.host.notify("winc/setStatus", json!({"id": STATUS, "text": null}));
+            if unsupported && !std::mem::replace(&mut self.state().warned, true) {
+                self.notify(UNSUPPORTED, false);
+            }
+            if self.state().open && unsupported {
+                self.show_page()?;
+            }
             return Ok(());
         }
         let store = self.load()?;
@@ -426,7 +465,7 @@ impl App {
                 self.background(App::refresh);
             }
             "winc/settingsChanged" => {
-                if self.read_flags(&params) && !self.state().workspace.is_null() {
+                if self.read_flags(&params) && !self.state().workspace.is_null() && !self.unsupported() {
                     self.background(App::reapply);
                 }
             }
@@ -443,7 +482,7 @@ impl App {
             "winc/statusClicked" => self.background(App::pick),
             "winc/pageOpened" => {
                 self.state().open = true;
-                self.background(|app| app.render(&app.load()?));
+                self.background(App::show_page);
             }
             "winc/pageClosed" => {
                 let mut state = self.state();
@@ -493,6 +532,16 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_local_windows_folders_are_unsupported() {
+        let local = json!({"path": "C:\\src", "remote": null});
+        let remote = json!({"path": null, "remote": {"host": "wsl=Ubuntu", "path": "/src"}});
+        assert!(unsupported(true, &local));
+        assert!(!unsupported(true, &remote));
+        assert!(!unsupported(false, &local));
+        assert!(!unsupported(true, &Value::Null));
+    }
 
     #[test]
     fn flags_are_quoted_for_yaml() {

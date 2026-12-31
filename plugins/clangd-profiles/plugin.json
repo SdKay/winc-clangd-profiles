@@ -6,8 +6,8 @@
   "id": "sdking.clangd-profiles",
   "name": "Clangd Profiles",
   "description": "按构建配置切换 compile_commands.json，各配置的 clangd 索引独立保存。配置管理入口：状态栏图标、标签栏按钮或命令面板中的“clangd 构建配置”。",
-  "version": "0.1.0",
-  "winc": ">=0.4.1-nightly.4",
+  "version": "0.1.1",
+  "winc": ">=0.4.0",
   "categories": [
     "languages"
   ],

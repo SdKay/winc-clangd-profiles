@@ -4,8 +4,8 @@ Winc 插件。按构建配置切换 clangd 使用的 `compile_commands.json`，�
 
 ## 环境要求
 
-- Winc 0.4.1-nightly.4 及以上版本，并启用官方 C & C++ 插件
-- 项目所在主机：Linux、macOS 或 WSL，已安装 clangd
+- Winc 0.4.0 及以上版本，并启用官方 C & C++ 插件
+- 项目所在主机：Linux、macOS 或 WSL，已安装 clangd；不支持 Windows 本地目录
 
 ## 使用
 
@@ -14,7 +14,7 @@ Winc 插件。按构建配置切换 clangd 使用的 `compile_commands.json`，�
 - 状态栏配置名旁的图标（打开 C/C++ 文件时显示）
 - 标签栏的“clangd 构建配置”按钮
 - 命令面板中的“clangd 构建配置”
-- 状态栏下拉列表中的“管理配置…”
+- 状态栏下拉列表中的“管理配置…”（Winc 0.4.1 起可直接打开）
 
 添加配置时填写以下字段，相对路径以当前打开的目录为基准。
 
