@@ -46,34 +46,34 @@
     ],
     "binaries": {
       "macos-arm64": {
-        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-macos-arm64.zip",
-        "sha256": "bc28ffd1c42c3a8b649d7dfb812881607d28a4e889c4b2e2d1c1b4417e3a5823",
-        "size": 263047
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.1/clangd-profiles-macos-arm64.zip",
+        "sha256": "c10c9fba6252959025197d8b9432c424b8727a3670d3e7ef6238e13935a9d319",
+        "size": 263283
       },
       "macos-x64": {
-        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-macos-x64.zip",
-        "sha256": "f1603fe718104c79f60ee58d8ce15666c2b1085e8b5e71eeab7f1362fe0a9d6e",
-        "size": 283527
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.1/clangd-profiles-macos-x64.zip",
+        "sha256": "0c2d159a9840b8166c9c8b2641aa02f09879b6321b608496e003272280fc4994",
+        "size": 283710
       },
       "linux-arm64": {
-        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-linux-arm64.zip",
-        "sha256": "58329f25fadc8f9ecf032acd1830df4b942b98bcd3347138e6be321e729449c8",
-        "size": 321324
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.1/clangd-profiles-linux-arm64.zip",
+        "sha256": "d3c7c9ba5b1843e533c06dd25f63c13f7a133895c881ab17d8403ed774c4306d",
+        "size": 321470
       },
       "linux-x64": {
-        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-linux-x64.zip",
-        "sha256": "e99b2989b840013172881da25073d2b104a55db6488b8a10cc505d21f7cea863",
-        "size": 343117
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.1/clangd-profiles-linux-x64.zip",
+        "sha256": "18880f66d9ac65be5c05448574ac7a27a056e8cc3a2b43a3feffef0397090b67",
+        "size": 343287
       },
       "windows-arm64": {
-        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-windows-arm64.zip",
-        "sha256": "f51c75e18e3bf469a26dd745f35ccee3d98f68b998bdf58e3325eabe7ec7fa81",
-        "size": 239426
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.1/clangd-profiles-windows-arm64.zip",
+        "sha256": "feee52ecda2397ade07813c9d56608517c5273f0830507a3fcd3a1721886b3cf",
+        "size": 240919
       },
       "windows-x64": {
-        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.0/clangd-profiles-windows-x64.zip",
-        "sha256": "8861fb9ce6cb5150a912e5d52bc989bc622ad0eb990e28adb01b99968e25c936",
-        "size": 256261
+        "url": "https://github.com/SdKay/winc-clangd-profiles/releases/download/v0.1.1/clangd-profiles-windows-x64.zip",
+        "sha256": "0e92aac7b43aa99f000ba40e558ab72415b8fb3b24d75c0ba6bd7aa32126e8bb",
+        "size": 258271
       }
     }
   },
